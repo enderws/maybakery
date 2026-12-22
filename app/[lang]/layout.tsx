@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const home = localePath(lang, "/");
   return {
     metadataBase: new URL(site.url),
+    verification: process.env.VERCEL_ENV === "production" ? { google: "pn5wH0yO6g9bayGHs-0wYEHHDei5LOfJpNtSJK0IF6A" } : undefined,
     title: { default: t.title, template: `%s | ${site.name}` },
     description: t.description,
     applicationName: site.name,
