@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
@@ -10,6 +11,8 @@ import { getDictionary, hasLocale, languageAlternates, localePath, locales, ogLo
 import { site } from "@/lib/site";
 import { PageScrollbar } from "@/components/page-scrollbar";
 import "../globals.css";
+
+const gaId = process.env.VERCEL_ENV === "production" ? (process.env.NEXT_PUBLIC_GA_ID ?? "G-6JG7FZKVCY") : undefined;
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["vietnamese", "latin"],
@@ -105,6 +108,17 @@ export default async function RootLayout({ children, params }: Props & { childre
             <PageScrollbar />
           </I18nProvider>
         </ThemeProvider>
+        {gaId && /^G-[A-Z0-9]+$/.test(gaId) && (
+          <>
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaId}', {allow_google_signals: false, allow_ad_personalization_signals: false});`}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+          </>
+        )}
       </body>
     </html>
   );
